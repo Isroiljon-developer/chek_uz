@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Savdo Kalkulyatori</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-container">
+    <header class="app-header">
+      <h1>Savdo Kalkulyatori</h1>
+      <p>Mahsulotlarni qo'shing, daromadni hisoblang va chek chiqaring</p>
+    </header>
+
+    <div class="content-grid">
+      <section class="card form-card" aria-label="Mahsulot qo'shish formasi">
+        <form id="product-form" autocomplete="off">
+          <div class="form-group">
+            <label for="product-name">Mahsulot nomi</label>
+            <input
+              type="text"
+              id="product-name"
+              placeholder="Masalan: Olma"
+              required
+              autofocus
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="product-qty">Dona</label>
+            <input
+              type="number"
+              id="product-qty"
+              placeholder="0"
+              min="1"
+              step="any"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="product-price">Sotuv narxi (so'm)</label>
+            <input
+              type="number"
+              id="product-price"
+              placeholder="0"
+              min="1"
+              step="any"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary">Qo'shish</button>
+        </form>
+      </section>
+
+      <section class="card receipt-card" id="receipt" aria-label="Xarid cheki">
+        <div class="receipt-header">
+          <h2>XARID CHEKI</h2>
+          <p class="receipt-date" id="receipt-date"></p>
+        </div>
+
+        <hr class="dashed-divider" />
+
+        <div class="table-wrapper">
+          <table class="receipt-table">
+            <thead>
+              <tr>
+                <th class="col-name">Nomi</th>
+                <th class="col-qty">Dona</th>
+                <th class="col-price">Narxi</th>
+                <th class="col-sum">Summa</th>
+              </tr>
+            </thead>
+            <tbody id="receipt-items"></tbody>
+          </table>
+          <p class="empty-state" id="empty-state">Hozircha mahsulot qo'shilmagan</p>
+        </div>
+
+        <hr class="dashed-divider" />
+
+        <div class="receipt-total">
+          <span>Jami summa:</span>
+          <span id="total-sum">0 so'm</span>
+        </div>
+
+        <hr class="dashed-divider" />
+
+        <p class="receipt-footer">Xaridingiz uchun rahmat!</p>
+
+        <div class="sms-box">
+          <label for="customer-phone">Mijoz telefon raqami (SMS chek)</label>
+          <input
+            type="tel"
+            id="customer-phone"
+            placeholder="+998 90 123 45 67"
+            inputmode="tel"
+            autocomplete="tel"
+          />
+          <button type="button" id="sms-btn" class="btn btn-sms">
+            Chekni SMS yuborish
+          </button>
+          <p class="sms-status" id="sms-status" role="status" aria-live="polite"></p>
+        </div>
+
+        <div class="receipt-actions">
+          <button type="button" id="print-btn" class="btn btn-outline">
+            Chekni chiqarish (Print)
+          </button>
+          <button type="button" id="clear-btn" class="btn btn-danger-outline">
+            Tozalash
+          </button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
